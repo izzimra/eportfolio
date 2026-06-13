@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Izzi Muhammad Rizky Azzahra — e-Portfolio</title>
+  <style>
+    :root {
+      --sdg4: #C5192D;        /* Official SDG 4 (Quality Education) red */
+      --sdg4-dark: #97121f;
+      --ink: #1d1d28;
+      --muted: #5d5d6b;
+      --bg: #f7f7f5;
+      --card: #ffffff;
+      --border: #e6e6ec;
+      --radius: 18px;
+      --shadow: 0 6px 24px rgba(0,0,0,0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a { color: var(--sdg4); text-decoration: none; }
+
+    /* ---------- Sticky Navigation ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--ink); }
+    .brand span { color: var(--sdg4); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .nav-links a:hover { background: var(--sdg4); color: #fff; }
+
+    /* ---------- Layout ---------- */
+    section { max-width: 1000px; margin: 0 auto; padding: 64px 20px 24px; }
+    section h2 {
+      font-size: 1.6rem;
+      margin: 0 0 4px;
+      display: inline-block;
+      border-bottom: 4px solid var(--sdg4);
+      padding-bottom: 6px;
+    }
+    .section-sub { color: var(--muted); margin: 8px 0 28px; }
+
+    /* ---------- Hero / Header ---------- */
+    header.hero {
+      background: linear-gradient(135deg, var(--sdg4), var(--sdg4-dark));
+      color: #fff;
+      padding: 72px 20px;
+      text-align: center;
+    }
+    header.hero h1 { font-size: 2.3rem; margin: 0 0 8px; font-weight: 800; }
+    header.hero p { margin: 4px 0; opacity: 0.95; }
+    .badges { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .intro-card {
+      max-width: 760px;
+      margin: 22px auto 0;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      font-size: 0.98rem;
+    }
+
+    /* ---------- Cards ---------- */
+    .grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-body { padding: 18px 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 1.15rem; }
+    .tag {
+      display: inline-block;
+      background: #fdecee;
+      color: var(--sdg4);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card p { margin: 8px 0; color: var(--muted); font-size: 0.94rem; }
+    .reflection {
+      background: #faf7f7;
+      border-left: 3px solid var(--sdg4);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-top: 12px;
+    }
+    .reflection strong { color: var(--sdg4); }
+
+    /* ---------- Video ---------- */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 aspect ratio */
+      background: #000;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .video-soon {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: repeating-linear-gradient(45deg,#f0f0f0,#f0f0f0 12px,#e8e8e8 12px,#e8e8e8 24px);
+    }
+    .video-soon span {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-weight: 700; font-size: 0.95rem;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+    .btn:hover { background: var(--sdg4); }
+
+    /* ---------- Skills ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+    }
+    .panel ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+    .panel li { margin-bottom: 6px; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--ink);
+      color: #cfcfd8;
+      text-align: center;
+      padding: 28px 20px;
+      margin-top: 48px;
+      font-size: 0.9rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== NAV ===================== -->
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <div class="brand">We<span>Link</span> · Izzi</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#labs">Labs</a>
+        <a href="#projects">Projects</a>
+        <a href="#reflection">Reflection</a>
+        <a href="#skills">Skills</a>
+        <a href="#resources">Resources</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero" id="home">
+    <h1>Izzi Muhammad Rizky Azzahra</h1>
+    <p>Matric No: A207944 · Programme: 2AKSE1</p>
+    <p>Instructor: Dr Izwan · Mobile Application Programming</p>
+    <div class="badges">
+      <span class="badge">Kotlin</span>
+      <span class="badge">Jetpack Compose</span>
+      <span class="badge">SDG 4: Quality Education</span>
+    </div>
+    <div class="intro-card">
+      Hi, I'm Izzi — an aspiring Android developer who enjoys turning everyday problems
+      into clean, useful mobile apps. This e-portfolio documents my journey through Mobile
+      Application Programming, from my first Jetpack Compose layouts to a full-featured app
+      called <strong>WeLink</strong>. Each lab and project shows how my skills grew step by step.
+    </div>
+  </header>
+
+  <!-- ===================== LABS ===================== -->
+  <section id="labs">
+    <h2>Labs</h2>
+    <p class="section-sub">
+      SDG 4: Quality Education — because every student deserves equal access to the study
+      materials they need to succeed.
+    </p>
+
+    <div class="grid">
+
+      <!-- Lab 1 -->
+      <article class="card">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/W8bX6jB6gL8"
+                  title="Lab 1 UI demonstration video" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <span class="tag">Lab 1 · UI</span>
+          <h3>Building the First UI</h3>
+          <p>My introduction to Jetpack Compose, laying out screens with composables, modifiers, and basic layout containers.</p>
+          <div class="reflection">
+            <strong>Reflection:</strong> This lab taught me how Compose builds UI with code instead of XML.
+            I learned how <em>Column</em>, <em>Row</em>, and <em>Modifier</em> work together to control layout.
+            It felt strange at first, but after i saw the update it was very nice.
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 2 -->
+      <article class="card">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/AqK5B8ryMuY"
+                  title="Lab 2 Interaction demonstration video" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <span class="tag">Lab 2 · Interaction</span>
+          <h3>Handling User Interaction</h3>
+          <p>Adding buttons, text fields, and state so the UI reacts to what the user does.</p>
+          <div class="reflection">
+            <strong>Reflection:</strong> I learned how <em>state</em> drives the UI in Compose, when state changes,
+            the screen recomposes automatically. Understanding <em>remember</em> and <em>mutableStateOf</em> was the
+            key lesson, and it made interactive screens much easier to build.
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 3 -->
+      <article class="card">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/j7c22dMqbfs"
+                  title="Lab 3 Material Design demonstration video" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <span class="tag">Lab 3 · Material Design</span>
+          <h3>Applying Material Design</h3>
+          <p>Theming the app with Material 3 — colours, typography, and consistent components.</p>
+          <div class="reflection">
+            <strong>Reflection:</strong> This lab showed me how a central theme keeps an app looking consistent.
+            I learned to use <em>MaterialTheme.colorScheme</em> instead of hard-coding colours, so changing one token
+            updates the whole app. It made my design feel much more professional.
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 4 -->
+      <article class="card">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/zubp3sL7zME"
+                  title="Lab 4 Navigation demonstration video" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <span class="tag">Lab 4 · Navigation</span>
+          <h3>Navigating Between Screens</h3>
+          <p>Using Navigation Compose to move between multiple screens and pass data along routes.</p>
+          <div class="reflection">
+            <strong>Reflection:</strong> I learned how <em>NavHost</em> and routes connect screens together.
+            Passing arguments through routes was the trickiest part, but it taught me how real apps move data
+            between pages. This became the backbone of my WeLink project.
+          </div>
+        </div>
+      </article>
+
+      <!-- Lab 5 -->
+      <article class="card">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/KnzuNpFJO7A"
+                  title="Lab 5 Room database demonstration video" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <span class="tag">Lab 5 · Room</span>
+          <h3>Local Storage with Room</h3>
+          <p>Saving data on the device using the Room database with the MVVM + Repository pattern.</p>
+          <div class="reflection">
+            <strong>Reflection:</strong> This was my favourite lab, I learned how <em>Entity</em>, <em>Dao</em>, and
+            <em>Database</em> work together to store data permanently. Connecting Room to a ViewModel with a Repository
+            taught me clean architecture, and seeing data survive an app restart was very satisfying.
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== PROJECTS ===================== -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="section-sub">WeLink — a student study-material sharing platform supporting SDG 4.</p>
+
+    <div class="grid">
+
+      <!-- Project 1 -->
+      <article class="card">
+        <div class="video-wrap">
+          <iframe src="https://youtu.be/n2VvwWmAXjQ?si=YmXflScnDBC_NNOL"
+                  title="Project 1 VSR video" loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <span class="tag">Project 1 · Navigation + Features</span>
+          <h3>WeLink — Project 1</h3>
+          <p><strong>Problem:</strong> University students struggle to find study materials like past year papers and notes, which are scattered across chat groups and personal drives.</p>
+          <p>WeLink gives students one place to post, browse, and request materials within their own faculty, and earn XP for every contribution.</p>
+          <div class="reflection">
+            <strong>Lessons learned:</strong> I learned to structure a multi-screen app with Navigation Compose and
+            manage shared state using a ViewModel. Breaking the UI into reusable composables kept my code clean, and
+            I understood how state flows from the ViewModel down to the screens.
+          </div>
+          <a class="btn" href="https://github.com/izzimra/WeLink" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card">
+        <div class="video-soon" role="img" aria-label="Project 2 VSR video coming soon">
+          <span>🎬 VSR video coming soon</span>
+        </div>
+        <div class="card-body">
+          <span class="tag">Project 2 · Room + API + Sensor + Cloud</span>
+          <h3>WeLink — Project 2</h3>
+          <p><strong>Problem:</strong> Beyond sharing, students need their materials saved offline, backed up to the cloud, and easier to capture — even from printed pages.</p>
+          <p>Project 2 adds four technical pillars: Room (offline storage), Firebase Firestore (cloud community feed), Retrofit (live book search via the Open Library API), and the camera with ML Kit OCR to scan printed notes into text.</p>
+          <div class="reflection">
+            <strong>Lessons learned:</strong> I learned to integrate four very different technologies into one clean
+            MVVM + Repository architecture. The hardest part was debugging build/Gradle issues, which taught me patience
+            and how to read error logs. I now understand how local, cloud, internet, and sensor data fit together.
+          </div>
+          <a class="btn" href="https://github.com/izzimra/WeLink" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== REFLECTION ===================== -->
+  <section id="reflection">
+    <h2>Reflection &amp; Learning Journey</h2>
+    <div class="panel">
+      <p>
+        Looking back, this course took me from not knowing how to lay out a single screen to building a
+        full app with offline storage, cloud sync, internet data, and a hardware sensor. Each lab added one
+        new skill that I later combined inside WeLink, so the small exercises suddenly made sense as parts of
+        a bigger picture. The biggest growth was learning to debug calmly, many of my hardest moments were
+        build and configuration errors, and solving them taught me how Android projects really work. Most of all, I learned that good architecture (MVVM + Repository) makes adding new features far
+        easier, and I'm proud that WeLink genuinely supports SDG 4 by making study materials easier to share.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== SKILLS ===================== -->
+  <section id="skills">
+    <h2>Skills &amp; Tech Stack</h2>
+    <p class="section-sub">Tools and technologies I used across the labs and projects.</p>
+    <div class="chips">
+      <span class="chip">Kotlin</span>
+      <span class="chip">Jetpack Compose</span>
+      <span class="chip">Material 3</span>
+      <span class="chip">MVVM + Repository</span>
+      <span class="chip">Navigation Compose</span>
+      <span class="chip">Room (SQLite)</span>
+      <span class="chip">Retrofit + Gson</span>
+      <span class="chip">Firebase Firestore</span>
+      <span class="chip">ML Kit (OCR)</span>
+      <span class="chip">CameraX / Camera Intent</span>
+      <span class="chip">Coroutines &amp; Flow</span>
+      <span class="chip">Git &amp; GitHub</span>
+    </div>
+  </section>
+
+  <!-- ===================== RESOURCES ===================== -->
+  <section id="resources">
+    <h2>Resources &amp; Acknowledgements</h2>
+    <div class="panel">
+      <p><strong>APIs &amp; Libraries used:</strong></p>
+      <ul>
+        <li><strong>Open Library API</strong> — free public REST API for book search data.</li>
+        <li><strong>Firebase Firestore</strong> — cloud NoSQL database for the community feed.</li>
+        <li><strong>Room</strong> — local on-device persistence (SQLite).</li>
+        <li><strong>Retrofit + Gson</strong> — networking and JSON parsing.</li>
+        <li><strong>ML Kit Text Recognition</strong> — on-device OCR for the camera sensor.</li>
+        <li><strong>Jetpack Navigation Compose</strong> — screen navigation.</li>
+      </ul>
+      <p style="margin-top:16px;"><strong>Acknowledgement of AI assistance:</strong></p>
+      <ul>
+        <li>I used an AI coding assistant (Kiro) to help explain concepts, debug build errors, and review my code. All design decisions, testing, and final implementation were carried out and understood by me.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <p><strong>Izzi Muhammad Rizky Azzahra</strong> · Matric No: A207944 · Programme 2AKSE1</p>
+    <p>Mobile Application Programming · SDG 4: Quality Education · &copy; 2026</p>
+  </footer>
+
+</body>
+</html>
